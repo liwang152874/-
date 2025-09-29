@@ -1,0 +1,439 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.4.4\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{CEA46474-AFCD-42C9-834C-4ECCE00DC5FA}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>上位机框架</RootNamespace>
+    <AssemblyName>上位机框架</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>图片2.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BouncyCastle.Cryptography, Version=2.0.0.0, Culture=neutral, PublicKeyToken=072edcf4a5328938, processorArchitecture=MSIL">
+      <HintPath>..\packages\BouncyCastle.Cryptography.2.3.0\lib\net461\BouncyCastle.Cryptography.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Enums.NET, Version=4.0.0.0, Culture=neutral, PublicKeyToken=7ea1c1650d506225, processorArchitecture=MSIL">
+      <HintPath>..\packages\Enums.NET.4.0.1\lib\net45\Enums.NET.dll</HintPath>
+    </Reference>
+    <Reference Include="ExtendedNumerics.BigDecimal, Version=2023.1000.0.230, Culture=neutral, PublicKeyToken=65f1315a45ad8949, processorArchitecture=MSIL">
+      <HintPath>..\packages\ExtendedNumerics.BigDecimal.2023.1000.0.230\lib\net48\ExtendedNumerics.BigDecimal.dll</HintPath>
+    </Reference>
+    <Reference Include="HslCommunication, Version=11.8.2.0, Culture=neutral, PublicKeyToken=3d72ad3b6b5ec0e3, processorArchitecture=MSIL">
+      <HintPath>..\packages\HslCommunication.11.8.2\lib\net451\HslCommunication.dll</HintPath>
+    </Reference>
+    <Reference Include="HslControls, Version=3.4.1.0, Culture=neutral, PublicKeyToken=a3ad7c5c937ec0c0, processorArchitecture=MSIL">
+      <HintPath>..\packages\HslControls.3.4.1\lib\net45\HslControls.dll</HintPath>
+    </Reference>
+    <Reference Include="ICSharpCode.SharpZipLib, Version=1.3.3.11, Culture=neutral, PublicKeyToken=1b03e6acf1164f73, processorArchitecture=MSIL">
+      <HintPath>..\packages\SharpZipLib.1.3.3\lib\net45\ICSharpCode.SharpZipLib.dll</HintPath>
+    </Reference>
+    <Reference Include="MathNet.Numerics, Version=5.0.0.0, Culture=neutral, PublicKeyToken=cd8b63ad3d691a37, processorArchitecture=MSIL">
+      <HintPath>..\packages\MathNet.Numerics.Signed.5.0.0\lib\net48\MathNet.Numerics.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IO.RecyclableMemoryStream, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IO.RecyclableMemoryStream.3.0.0\lib\netstandard2.0\Microsoft.IO.RecyclableMemoryStream.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.Core, Version=2.7.0.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.7.0\lib\net472\NPOI.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OOXML, Version=2.7.0.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.7.0\lib\net472\NPOI.OOXML.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OpenXml4Net, Version=2.7.0.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.7.0\lib\net472\NPOI.OpenXml4Net.dll</HintPath>
+    </Reference>
+    <Reference Include="NPOI.OpenXmlFormats, Version=2.7.0.0, Culture=neutral, PublicKeyToken=0df73ec7942b34e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\NPOI.2.7.0\lib\net472\NPOI.OpenXmlFormats.dll</HintPath>
+    </Reference>
+    <Reference Include="S7.Net, Version=0.20.0.0, Culture=neutral, PublicKeyToken=d5812d469e84c693, processorArchitecture=MSIL">
+      <HintPath>..\packages\S7netplus.0.20.0\lib\net462\S7.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="SixLabors.Fonts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=d998eea7b14cab13, processorArchitecture=MSIL">
+      <HintPath>..\packages\SixLabors.Fonts.1.0.1\lib\netstandard2.0\SixLabors.Fonts.dll</HintPath>
+    </Reference>
+    <Reference Include="SixLabors.ImageSharp, Version=2.0.0.0, Culture=neutral, PublicKeyToken=d998eea7b14cab13, processorArchitecture=MSIL">
+      <HintPath>..\packages\SixLabors.ImageSharp.2.1.7\lib\net472\SixLabors.ImageSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.SQLite, Version=1.0.118.0, Culture=neutral, PublicKeyToken=db937bc2d44ff139, processorArchitecture=MSIL">
+      <HintPath>..\packages\Stub.System.Data.SQLite.Core.NetFramework.1.0.118.0\lib\net46\System.Data.SQLite.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data.SQLite.EF6, Version=1.0.118.0, Culture=neutral, PublicKeyToken=db937bc2d44ff139, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Data.SQLite.EF6.1.0.118.0\lib\net46\System.Data.SQLite.EF6.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data.SQLite.Linq, Version=1.0.118.0, Culture=neutral, PublicKeyToken=db937bc2d44ff139, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Data.SQLite.Linq.1.0.118.0\lib\net46\System.Data.SQLite.Linq.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.5.0.0\lib\net45\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security" />
+    <Reference Include="System.Security.AccessControl, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.AccessControl.6.0.0\lib\net461\System.Security.AccessControl.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Pkcs, Version=6.0.0.3, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.Pkcs.6.0.3\lib\net461\System.Security.Cryptography.Pkcs.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Xml, Version=6.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.Xml.6.0.1\lib\net461\System.Security.Cryptography.Xml.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Principal.Windows, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Principal.Windows.5.0.0\lib\net461\System.Security.Principal.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Encoding.CodePages, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Encoding.CodePages.5.0.0\lib\net461\System.Text.Encoding.CodePages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Data.cs" />
+    <Compile Include="FormMain.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormMain.Designer.cs">
+      <DependentUpon>FormMain.cs</DependentUpon>
+    </Compile>
+    <Compile Include="IniToDic.cs" />
+    <Compile Include="Login.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Login.Designer.cs">
+      <DependentUpon>Login.cs</DependentUpon>
+    </Compile>
+    <Compile Include="logout.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="logout.Designer.cs">
+      <DependentUpon>logout.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="子窗口\UserControl1主页.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="子窗口\UserControl1主页.Designer.cs">
+      <DependentUpon>UserControl1主页.cs</DependentUpon>
+    </Compile>
+    <Compile Include="子窗口\UserControlalarm.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="子窗口\UserControlalarm.Designer.cs">
+      <DependentUpon>UserControlalarm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="子窗口\UserControl2电炉.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="子窗口\UserControl2电炉.Designer.cs">
+      <DependentUpon>UserControl2电炉.cs</DependentUpon>
+    </Compile>
+    <Compile Include="子窗口\UserControl3浇管.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="子窗口\UserControl3浇管.Designer.cs">
+      <DependentUpon>UserControl3浇管.cs</DependentUpon>
+    </Compile>
+    <Compile Include="子窗口\UserControl4加料.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="子窗口\UserControl4加料.Designer.cs">
+      <DependentUpon>UserControl4加料.cs</DependentUpon>
+    </Compile>
+    <Compile Include="子窗口\UserControl5浇注.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="子窗口\UserControl5浇注.Designer.cs">
+      <DependentUpon>UserControl5浇注.cs</DependentUpon>
+    </Compile>
+    <Compile Include="子窗口\UserControl6历史曲线.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="子窗口\UserControl6历史曲线.Designer.cs">
+      <DependentUpon>UserControl6历史曲线.cs</DependentUpon>
+    </Compile>
+    <Compile Include="子窗口\UserControl7记录.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="子窗口\UserControl7记录.Designer.cs">
+      <DependentUpon>UserControl7记录.cs</DependentUpon>
+    </Compile>
+    <Compile Include="子窗口\UserControl8监控.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="子窗口\UserControl8监控.Designer.cs">
+      <DependentUpon>UserControl8监控.cs</DependentUpon>
+    </Compile>
+    <Compile Include="子窗口\UserControl9参数.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="子窗口\UserControl9.Designer.cs">
+      <DependentUpon>UserControl9参数.cs</DependentUpon>
+    </Compile>
+    <Compile Include="子窗口\UserControl燃气.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="子窗口\UserControl燃气.Designer.cs">
+      <DependentUpon>UserControl燃气.cs</DependentUpon>
+    </Compile>
+    <Compile Include="弹窗_模板\Formkey.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="弹窗_模板\Formkey.Designer.cs">
+      <DependentUpon>Formkey.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="弹窗_模板\Heatcurve8.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="弹窗_模板\Heatcurve8.Designer.cs">
+      <DependentUpon>Heatcurve8.cs</DependentUpon>
+    </Compile>
+    <Compile Include="弹窗_模板\Heatcurve1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="弹窗_模板\Heatcurve1.Designer.cs">
+      <DependentUpon>Heatcurve1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="弹窗_模板\Heatcurve7.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="弹窗_模板\Heatcurve7.Designer.cs">
+      <DependentUpon>Heatcurve7.cs</DependentUpon>
+    </Compile>
+    <Compile Include="弹窗_模板\Heatcurve6.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="弹窗_模板\Heatcurve6.Designer.cs">
+      <DependentUpon>Heatcurve6.cs</DependentUpon>
+    </Compile>
+    <Compile Include="弹窗_模板\Heatcurve2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="弹窗_模板\Heatcurve2.Designer.cs">
+      <DependentUpon>Heatcurve2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="弹窗_模板\Heatcurve3.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="弹窗_模板\Heatcurve3.Designer.cs">
+      <DependentUpon>Heatcurve3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="弹窗_模板\Heatcurve4.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="弹窗_模板\Heatcurve4.Designer.cs">
+      <DependentUpon>Heatcurve4.cs</DependentUpon>
+    </Compile>
+    <Compile Include="弹窗_模板\Heatcurve5.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="弹窗_模板\Heatcurve5.Designer.cs">
+      <DependentUpon>Heatcurve5.cs</DependentUpon>
+    </Compile>
+    <Compile Include="弹窗_模板\Heating.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="弹窗_模板\Heating.Designer.cs">
+      <DependentUpon>Heating.cs</DependentUpon>
+    </Compile>
+    <Compile Include="弹窗_模板\Heatcurve9.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="弹窗_模板\Heatcurve9.Designer.cs">
+      <DependentUpon>Heatcurve9.cs</DependentUpon>
+    </Compile>
+    <Compile Include="弹窗_模板\CustomDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="弹窗_模板\CustomDialog.Designer.cs">
+      <DependentUpon>CustomDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="自定义控件\Arrow.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="自定义控件\Ctr.cs" />
+    <Compile Include="自定义控件\ExcelHelper.cs" />
+    <Compile Include="自定义控件\Input.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <EmbeddedResource Include="FormMain.resx">
+      <DependentUpon>FormMain.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Login.resx">
+      <DependentUpon>Login.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="logout.resx">
+      <DependentUpon>logout.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="子窗口\UserControl1主页.resx">
+      <DependentUpon>UserControl1主页.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="子窗口\UserControl2电炉.resx">
+      <DependentUpon>UserControl2电炉.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="子窗口\UserControl3浇管.resx">
+      <DependentUpon>UserControl3浇管.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="子窗口\UserControl4加料.resx">
+      <DependentUpon>UserControl4加料.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="子窗口\UserControl5浇注.resx">
+      <DependentUpon>UserControl5浇注.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="子窗口\UserControl6历史曲线.resx">
+      <DependentUpon>UserControl6历史曲线.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="子窗口\UserControl7记录.resx">
+      <DependentUpon>UserControl7记录.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="子窗口\UserControl8监控.resx">
+      <DependentUpon>UserControl8监控.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="子窗口\UserControl9参数.resx">
+      <DependentUpon>UserControl9参数.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="子窗口\UserControlalarm.resx">
+      <DependentUpon>UserControlalarm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="子窗口\UserControl燃气.resx">
+      <DependentUpon>UserControl燃气.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="弹窗_模板\Formkey.resx">
+      <DependentUpon>Formkey.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="弹窗_模板\Heatcurve8.resx">
+      <DependentUpon>Heatcurve8.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="弹窗_模板\Heatcurve1.resx">
+      <DependentUpon>Heatcurve1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="弹窗_模板\Heatcurve7.resx">
+      <DependentUpon>Heatcurve7.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="弹窗_模板\Heatcurve6.resx">
+      <DependentUpon>Heatcurve6.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="弹窗_模板\Heatcurve2.resx">
+      <DependentUpon>Heatcurve2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="弹窗_模板\Heatcurve3.resx">
+      <DependentUpon>Heatcurve3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="弹窗_模板\Heatcurve4.resx">
+      <DependentUpon>Heatcurve4.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="弹窗_模板\Heatcurve5.resx">
+      <DependentUpon>Heatcurve5.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="弹窗_模板\Heating.resx">
+      <DependentUpon>Heating.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="弹窗_模板\Heatcurve9.resx">
+      <DependentUpon>Heatcurve9.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="弹窗_模板\CustomDialog.resx">
+      <DependentUpon>CustomDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\最小化.png" />
+    <None Include="Resources\主页 %286%29.png" />
+    <None Include="Resources\设置 %282%29.png" />
+    <None Include="Resources\曲线 %282%29.png" />
+    <None Include="Resources\监控 %282%29.png" />
+    <None Include="Resources\记录 %282%29.png" />
+    <None Include="Resources\关闭 %281%29.png" />
+    <None Include="Resources\登录.png" />
+    <None Include="Resources\报警1 %282%29.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\off.jpg" />
+    <None Include="Resources\on.jpg" />
+    <None Include="Resources\确认框1.png" />
+    <None Include="Resources\确认框 %284%29.png" />
+    <None Include="Resources\确认框 %285%291.png" />
+    <Content Include="图片2.ico" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>这台计算机上缺少此项目引用的 NuGet 程序包。使用“NuGet 程序包还原”可下载这些程序包。有关更多信息，请参见 http://go.microsoft.com/fwlink/?LinkID=322105。缺少的文件是 {0}。</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.4\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.4\build\EntityFramework.targets'))" />
+    <Error Condition="!Exists('..\packages\Stub.System.Data.SQLite.Core.NetFramework.1.0.118.0\build\net46\Stub.System.Data.SQLite.Core.NetFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Stub.System.Data.SQLite.Core.NetFramework.1.0.118.0\build\net46\Stub.System.Data.SQLite.Core.NetFramework.targets'))" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.4.4\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.targets')" />
+  <Import Project="..\packages\Stub.System.Data.SQLite.Core.NetFramework.1.0.118.0\build\net46\Stub.System.Data.SQLite.Core.NetFramework.targets" Condition="Exists('..\packages\Stub.System.Data.SQLite.Core.NetFramework.1.0.118.0\build\net46\Stub.System.Data.SQLite.Core.NetFramework.targets')" />
+</Project>
